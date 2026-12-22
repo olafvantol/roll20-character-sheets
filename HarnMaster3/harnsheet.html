@@ -1978,8 +1978,9 @@ function migrationCheck() {
         let dataVersion = parseInt(v["data_version"]);
         let sheetVersion = parseInt(v["character_sheet_version"]);
 		let oldName = v["name"]||0;
-		let oldhwill = parseInt(v["HWILL"]);
-		let newhwill = parseInt(v["hwil"])||0;
+		let oldhwill = parseInt(v["HWILL"], 10);
+		let hasOldHwill = Number.isFinite(oldhwill);
+		let newhwill = parseInt(v["hwil"], 10) || 0;
 
         /*
         If the character is new, data_version (the attribute) is just an empty string and dataVersion (the variable declared in this function) is NaN.
@@ -1999,10 +2000,10 @@ function migrationCheck() {
 			dataVersion = 20171225;
 			console.log("Old name detected, data version set to", dataVersion);
 			} 
-		else if (oldhwill !== 0 && newhwill === 0 ) {
-			dataVersion = 20210801;
-			console.log("Horse willpower in wrong attribute, data version set to", dataVersion);
-			}
+		else if (hasOldHwill && oldhwill !== 0 && newhwill === 0) {
+    		dataVersion = 20210801;
+    		console.log("Horse willpower in wrong attribute, data version set to", dataVersion);
+		}
 		else if (oldName === 0 && isNaN(dataVersion)) {
 		    setCurrentVersion();
             console.log("New character detected, data version set to", dataVersion);
@@ -2064,62 +2065,102 @@ var versionsWithMigrations = [
 ## From version 20171014 to 20210801
 * Charactername now stored according to best practice recommendations roll20. Weapon AML and DML needs to be re-calculated
 */
-function migrateTo20210801 (migrationChain) {
-	/* TODO: optimize code, we're getting and setting attributes twice */
+function migrateTo20210801(migrationChain) {
+    /* code reworked 22/12/2026 with Copilot to catch missing weapons and make sure migration chain continues if needed */
     console.log("migrateTo20210801 invoked");
-	/* move character name from old "name"  attribute to character_name (roll20 best practice) */
-    getAttrs(['sheetversion', 'character_name', 'name', 'condition_ml', 'combat_endurance', 'hrcondition4endurance' ], 
-	function(values) {
-		/* align storage of character name with roll20 recommendations */
-		var charname = values['name'];
-		console.log("Character name", charname);
-		/* calculate effectivecondition for migrated characters */
-        var conditionml = parseInt(values['condition_ml']);
-        var endurancevalue = parseInt(values['combat_endurance'])||0;
-		var condasendvalue = Math.round(conditionml / 5)||endurancevalue; /* if there is no condition, set this to be equal to endurance */
-		var conditionlimit = Math.round(endurancevalue*1.4)||0;
-        var effectivecondition = Math.min(condasendvalue,conditionlimit)||0;
-		if(values.hrcondition4endurance == 2) { 
-			var healeffcondition = effectivecondition;
-		} else {
-			var healeffcondition = endurancevalue;
-		}
-		console.log("effective condition", effectivecondition, "healing condition", healeffcondition , "condition ml", conditionml, "condition limit" , conditionlimit);		
-		setAttrs({
-		    'combat_effectivecondition': effectivecondition,
-			'healing_effectivecondition': healeffcondition,
-			'character_name': charname
-			/* 'name': 0  we don't need to clear the old name, migration check works based on presence of old name field and version being set or not*/
-			});
-		});
-	/* re-calculate all weapons in the repeating weapons section. */ 
-	/* add re-calc armor (after moving armor values to new attrib) */ 
-		getSectionIDs('weapon', ids => {
-			if (ids.length === 0) {
-			console.log("Migration: No weapons found, nothing to migrate.");
-			return;
-			}
-			const fieldArray = [];
-			ids.forEach(id => fieldArray.push(
-				`repeating_weapon_${id}_weapon_ml`, `repeating_weapon_${id}_weapon_atk`, `repeating_weapon_${id}_weapon_def`
-			));
-			getAttrs(fieldArray , function (values) {
-				const update = {};
-				ids.forEach(id => {
-					console.log("working on:", `${id}`);
-					var wml = parseInt(values[`repeating_weapon_${id}_weapon_ml`]);
-					var watk = parseInt(values[`repeating_weapon_${id}_weapon_atk`]);
-					var wdef = parseInt(values[`repeating_weapon_${id}_weapon_def`]);
-					var waml = wml + watk;
-					var wdml = wml + wdef;
-					console.log("Migrating Weapon data", " ML:", wml, "ATK:", watk, "DEF:", wdef, "Weapon AML:", waml, "Weapon DML:", wdml);
-					update[`repeating_weapon_${id}_weapon_aml`] = waml;
-					update[`repeating_weapon_${id}_weapon_dml`] = wdml;
-				});	
-				update[`notifyupgrade`] = 1; /* We're updating so turn on upgrade notification */ 
-				setAttrs(update, {}, function() {callNextMigration(migrationChain);} );
-			});
-		});
+
+    let pending = 2;
+    const finishPart = () => {
+        pending -= 1;
+        if (pending === 0) {
+            callNextMigration(migrationChain);
+        }
+    };
+
+    /* Move character name from old "name" attribute to character_name. */
+    getAttrs(
+        ['sheetversion', 'character_name', 'name', 'condition_ml', 'combat_endurance', 'hrcondition4endurance'],
+        function(values) {
+            var charname = values['name'];
+            console.log("Character name", charname);
+
+            /* Calculate effective condition for migrated characters. */
+            var conditionml = parseInt(values['condition_ml']);
+            var endurancevalue = parseInt(values['combat_endurance']) || 0;
+            var condasendvalue = Math.round(conditionml / 5) || endurancevalue;
+            var conditionlimit = Math.round(endurancevalue * 1.4) || 0;
+            var effectivecondition = Math.min(condasendvalue, conditionlimit) || 0;
+            var healeffcondition;
+
+            if (values.hrcondition4endurance == 2) {
+                healeffcondition = effectivecondition;
+            } else {
+                healeffcondition = endurancevalue;
+            }
+
+            console.log(
+                "effective condition",
+                effectivecondition,
+                "healing condition",
+                healeffcondition,
+                "condition ml",
+                conditionml,
+                "condition limit",
+                conditionlimit
+            );
+
+            setAttrs({
+                'combat_effectivecondition': effectivecondition,
+                'healing_effectivecondition': healeffcondition,
+                'character_name': charname
+            }, {}, finishPart);
+        }
+    );
+
+    /* Recalculate all weapons in the repeating weapons section. */
+    getSectionIDs('weapon', ids => {
+        if (ids.length === 0) {
+            console.log("Migration: No weapons found, nothing to migrate.");
+            finishPart();
+            return;
+        }
+
+        const fieldArray = [];
+        ids.forEach(id => fieldArray.push(
+            `repeating_weapon_${id}_weapon_ml`,
+            `repeating_weapon_${id}_weapon_atk`,
+            `repeating_weapon_${id}_weapon_def`
+        ));
+
+        getAttrs(fieldArray, function(values) {
+            const update = {};
+
+            ids.forEach(id => {
+                console.log("working on:", `${id}`);
+
+                var wml = parseInt(values[`repeating_weapon_${id}_weapon_ml`]);
+                var watk = parseInt(values[`repeating_weapon_${id}_weapon_atk`]);
+                var wdef = parseInt(values[`repeating_weapon_${id}_weapon_def`]);
+                var waml = wml + watk;
+                var wdml = wml + wdef;
+
+                console.log(
+                    "Migrating Weapon data",
+                    "ML:", wml,
+                    "ATK:", watk,
+                    "DEF:", wdef,
+                    "Weapon AML:", waml,
+                    "Weapon DML:", wdml
+                );
+
+                update[`repeating_weapon_${id}_weapon_aml`] = waml;
+                update[`repeating_weapon_${id}_weapon_dml`] = wdml;
+            });
+
+            update['notifyupgrade'] = 1;
+            setAttrs(update, {}, finishPart);
+        });
+    });
 }
 
 function migrateTo20240917 (migrationChain) {
