@@ -1284,19 +1284,21 @@ button.dismissnotification {
   --content-bg-color: #fdf6e3;
   --custom-border-color: #a27800;
   --highlight-text-color: #0087ff;
-  --highlight-row-bg: #ffffd7;
+  --highlight-row-bg: #f9f9a7;
   --even-row-bg: #eee8d5;
+  --roll-bg-color: #fce9ac;
 }
 
  .sheet-rolltemplate-custom.sheet-rolltemplate-darkmode .sheet-container.sheet-color-harn {
   --header-bg-color: #6c71c4;
   --header-text-color: #FFF;
-  --main-text-color:#93a1a1;
+  --main-text-color:#bfbfbf;
   --content-bg-color: #002b36;
   --custom-border-color: #6c71c4;
   --highlight-text-color: #0087ff;
-  --highlight-row-bg: #002b36;
+  --highlight-row-bg: #111;
   --even-row-bg: #073642;
+  --roll-bg-color: #32356c;
 }
 
 /* VTT dark mode support (make roll results legible) */
@@ -1370,6 +1372,7 @@ button.dismissnotification {
 .sheet-rolltemplate-custom .sheet-value {
 }
 */
+ 
 
 /* Style roll results and infected notice - TODO: consider changing this to be configurable via template */
 .sheet-rolltemplate-custom .sheet-infected {
@@ -1378,6 +1381,16 @@ button.dismissnotification {
     background-color: #83AB2C;
     font-weight: bold;
     font-style: oblique;
+}
+
+.sheet-rolltemplate-custom .sheet-content .inlinerollresult {
+  background-color: var(--roll-bg-color);
+  border: 2px solid var(--header-bg-color);
+}
+
+.sheet-rolltemplate-custom .sheet-content .sheet-rollresult {
+  background-color: var(--highlight-row-bg);
+  color: var(--highlight-text-color);
 }
 
 .sheet-rolltemplate-custom .sheet-success {
