@@ -2143,9 +2143,9 @@ function migrateTo20210801(migrationChain) {
             ids.forEach(id => {
                 console.log("working on:", `${id}`);
 
-                var wml = parseInt(values[`repeating_weapon_${id}_weapon_ml`]);
-                var watk = parseInt(values[`repeating_weapon_${id}_weapon_atk`]);
-                var wdef = parseInt(values[`repeating_weapon_${id}_weapon_def`]);
+                var wml = int(values[`repeating_weapon_${id}_weapon_ml`]);
+				var watk = int(values[`repeating_weapon_${id}_weapon_atk`]);
+				var wdef = int(values[`repeating_weapon_${id}_weapon_def`]);
                 var waml = wml + watk;
                 var wdml = wml + wdef;
 
@@ -2373,12 +2373,12 @@ on('change:repeating_injury:injury_infected', function() {
 // horse injury infected feedback  
 on('change:repeating_hinjury:hinjury_infected', function() {
    getAttrs([
-      'repeating_injury_hinjury_infected',
+      'repeating_hinjury_hinjury_infected',
       'repeating_spells_hinjury_infected_feedback'
     ], function(values) {
-        var isinfected = (values.repeating_injury_hinjury_infected == 0 ? 0 : 1);
+        var isinfected = (values.repeating_hinjury_hinjury_infected == 0 ? 0 : 1);
        setAttrs({
-            repeating_injury_hinjury_infected_feedback: isinfected
+            repeating_hinjury_hinjury_infected_feedback: isinfected
        });
    });
 });
