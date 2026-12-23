@@ -2169,7 +2169,8 @@ function migrateTo20210801(migrationChain) {
 }
 
 function migrateTo20240917(migrationChain) {
-    console.log("migrateTo20240917 invoked");
+    /* move horse willpwoer from old "hwill"  attribute to hwil */
+	console.log("migrateTo20240917 invoked");
 
     getAttrs(["HWILL", "hwil"], function(values) {
         const oldHwill = parseInt(values["HWILL"], 10);
