@@ -2618,96 +2618,113 @@ on('change:hnatural_aq', function() {
 });
 
 
-/* OBSOLETE with new armour code; remove after testing - loop through all locations and fill with B/E/P/F values if location covered  
-const locations = ['sk','fa','nk','sh','ua','el','fo','ha','tx','ab','hp','gr','th','kn','ca','ft'];
-locations.forEach(function (location) {
-	on('change:repeating_armoritems', function() {
-		const armorinfo = ['repeating_armoritems_armor_b', 'repeating_armoritems_armor_e', 'repeating_armoritems_armor_p', 'repeating_armoritems_armor_f'];
-		const currentloc = 'repeating_armoritems_armor_loc_' + location;
-		armorinfo.push(currentloc);
-			getAttrs(armorinfo, function(values) {
-			const locationarmorb = parseInt(values['repeating_armoritems_armor_b'])*parseInt(values[currentloc]);
-			const locationarmore = parseInt(values['repeating_armoritems_armor_e'])*parseInt(values[currentloc]);
-			const locationarmorp = parseInt(values['repeating_armoritems_armor_p'])*parseInt(values[currentloc]);
-			const locationarmorf = parseInt(values['repeating_armoritems_armor_f'])*parseInt(values[currentloc]);
-			setAttrs({
-				['repeating_armoritems_armor_' + location + '_bvalue']: locationarmorb,
-				['repeating_armoritems_armor_' + location + '_evalue']: locationarmore,
-				['repeating_armoritems_armor_' + location + '_pvalue']: locationarmorp,
-				['repeating_armoritems_armor_' + location + '_fvalue']: locationarmorf
-			});
-			// debugger; works, no longer needed -->
-		});
-	}); 
-}); // end set armour values per location 
-*/
-
-
 
 // New Armour calculations (3/2/2024) courtesy of GiGs , now also includes weight calc - https://app.roll20.net/forum/post/11780379/help-requested-with-the-repeatingsum-sheetworker-advanced-multi-column-calculation/?pageforid=11781474#post-11781474 
 // finetuned with help from Copilot to remove quadratic growth 22/12/2026
-const section_name = (section, id, field) => `repeating_${section}_${id}_${field}`;
-on('change:repeating_armoritems remove:repeating_armoritems', function() {
-    const locations = ['sk','fa','nk','sh','ua','el','fo','ha','tx','ab','hp','gr','th','kn','ca','ft'];
-    const damage_types = ['b', 'e', 'p', 'f'];
+// further finetuned 23/12/2026 to trigger on limited conditions to reduce unnecessary updates.
+const section_name = (section, id, field) =>
+    `repeating_${section}_${id}_${field}`;
+
+const armorLocations = [
+    'sk', 'fa', 'nk', 'sh', 'ua', 'el', 'fo', 'ha',
+    'tx', 'ab', 'hp', 'gr', 'th', 'kn', 'ca', 'ft'
+];
+const armorDamageTypes = ['b', 'e', 'p', 'f'];
+
+const armorChangeFields = [
+    'armor_iscarried',
+    'armor_wgt',
+    ...armorLocations.map(location => `armor_loc_${location}`),
+    ...armorDamageTypes.map(damage => `armor_${damage}`)
+];
+
+const armorEvents = armorChangeFields
+    .map(field => `change:repeating_armoritems:${field}`)
+    .concat('remove:repeating_armoritems');
+
+on(armorEvents.join(' '), function() {
     const section = 'armoritems';
-    
+
     getSectionIDs(`repeating_${section}`, function(id_array) {
-    const attrs = [];
-    const output = {};
+        const attrs = [];
+        const output = {};
 
-    locations.forEach(location => {
-        damage_types.forEach(damage => {
-            output[`${location}_${damage}`] = 0;
-        });
-    });
-
-    id_array.forEach(id => {
-        attrs.push(
-            section_name(section, id, 'armor_iscarried'),
-            section_name(section, id, 'armor_wgt')
-        );
-
-        locations.forEach(location => {
-            attrs.push(section_name(section, id, `armor_loc_${location}`));
-        });
-
-        damage_types.forEach(damage => {
-            attrs.push(section_name(section, id, `armor_${damage}`));
-        });
-    });
-
-    if (id_array.length === 0) {
-        output.load_armor_total = 0;
-        return setAttrs(output);
-    }
-
-    getAttrs(attrs, function(values) {
-        let loadArmorTotal = 0;
-
-        id_array.forEach(id => {
-            const isCarried = int(values[section_name(section, id, 'armor_iscarried')]);
-            const weight = parseFloat(values[section_name(section, id, 'armor_wgt')]) || 0;
-            loadArmorTotal += isCarried * weight;
-
-            damage_types.forEach(damage => {
-                const armor = int(values[section_name(section, id, `armor_${damage}`)]);
-                if (armor && isCarried) {
-                    locations.forEach(location => {
-                        const covered = int(values[section_name(section, id, `armor_loc_${location}`)]);
-                        const value = armor * covered;
-
-                        output[`${location}_${damage}`] += value;
-                        output[section_name(section, id, `armor_${location}_${damage}value`)] = value;
-                    });
-                }
+        armorLocations.forEach(location => {
+            armorDamageTypes.forEach(damage => {
+                output[`${location}_${damage}`] = 0;
             });
         });
 
-        output.load_armor_total = loadArmorTotal;
-        setAttrs(output);
-    	});
-	});
+        id_array.forEach(id => {
+            attrs.push(
+                section_name(section, id, 'armor_iscarried'),
+                section_name(section, id, 'armor_wgt')
+            );
+
+            armorLocations.forEach(location => {
+                attrs.push(
+                    section_name(section, id, `armor_loc_${location}`)
+                );
+            });
+
+            armorDamageTypes.forEach(damage => {
+                attrs.push(
+                    section_name(section, id, `armor_${damage}`)
+                );
+            });
+        });
+
+        if (id_array.length === 0) {
+            output.load_armor_total = 0;
+            return setAttrs(output);
+        }
+
+        getAttrs(attrs, function(values) {
+            let loadArmorTotal = 0;
+
+            id_array.forEach(id => {
+                const isCarried = int(
+                    values[section_name(section, id, 'armor_iscarried')]
+                );
+                const weight = parseFloat(
+                    values[section_name(section, id, 'armor_wgt')]
+                ) || 0;
+
+                loadArmorTotal += isCarried * weight;
+
+                armorDamageTypes.forEach(damage => {
+                    const armor = int(
+                        values[section_name(section, id, `armor_${damage}`)]
+                    );
+
+                    if (armor && isCarried) {
+                        armorLocations.forEach(location => {
+                            const covered = int(
+                                values[section_name(
+                                    section,
+                                    id,
+                                    `armor_loc_${location}`
+                                )]
+                            );
+                            const value = armor * covered;
+
+                            output[`${location}_${damage}`] += value;
+                            output[
+                                section_name(
+                                    section,
+                                    id,
+                                    `armor_${location}_${damage}value`
+                                )
+                            ] = value;
+                        });
+                    }
+                });
+            });
+
+            output.load_armor_total = loadArmorTotal;
+            setAttrs(output);
+        });
+    });
 });
 
 // spell characteristics 
