@@ -2300,7 +2300,16 @@ on('change:load_weapons_total change:load_armor_total change:load_inventory_tota
 		} else {
 			var carrycapacity = int(values['combat_endurance']);
 		}
-		var encumbrance = Math.round(total/carrycapacity)||0;
+		var encumbrance = 0;
+
+		if (Number.isFinite(carrycapacity) && carrycapacity > 0) {
+    		encumbrance = Math.round(total / carrycapacity);
+			} else if (total > 0) {
+    		console.warn(
+       			 "Cannot calculate encumbrance: carrying capacity is zero or invalid."
+    			);
+			}
+		
 		if(values.is_mounted != 0) { 
 			encumbrance = Math.round(encumbrance/2);
 			} 
