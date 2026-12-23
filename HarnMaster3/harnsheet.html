@@ -2168,16 +2168,26 @@ function migrateTo20210801(migrationChain) {
     });
 }
 
-function migrateTo20240917 (migrationChain) {
+function migrateTo20240917(migrationChain) {
     console.log("migrateTo20240917 invoked");
-	/* move horse willpwoer from old "hwill"  attribute to hwil */
+
     getAttrs(["HWILL", "hwil"], function(values) {
-      var oldhwil = parseInt(values['HWILL']);
-	  const update = {};
-	  update[`hwil`] = oldhwil;
-	  update[`notifyupgrade`] = 1; /* We're updating so turn on upgrade notification */ 
-	  setAttrs(update, function() {callNextMigration(migrationChain);}	);
-      });
+        const oldHwill = parseInt(values["HWILL"], 10);
+        const update = {};
+
+        if (Number.isFinite(oldHwill)) {
+            update.hwil = oldHwill;
+            update.notifyupgrade = 1;
+        }
+
+        if (Object.keys(update).length > 0) {
+            setAttrs(update, {}, function() {
+                callNextMigration(migrationChain);
+            });
+        } else {
+            callNextMigration(migrationChain);
+        }
+    });
 }
 
 // restore Character name in old name variable in parallel to new character_name for backward compatibility (old variable was empty out by migration script 
