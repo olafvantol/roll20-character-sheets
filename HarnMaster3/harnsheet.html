@@ -2185,28 +2185,47 @@ on('change:character_name sheet:opened', function() {
 	});
 });	
 		
-// weapon load totals  
-on('change:repeating_weapon remove:repeating_weapon', function() {
-	repeatingSum('load_weapons_total', 'weapon',['weapon_wgt','weapon_iscarried']);
-}); 
+// Repeating-section load totals. Optimised 23/12/2026 with help of Copilot:
+// Recalculate only when an input used by the total changes, or a row is removed.
+on(
+    'change:repeating_weapon:weapon_wgt ' +
+    'change:repeating_weapon:weapon_iscarried ' +
+    'remove:repeating_weapon',
+    function() {
+        repeatingSum('load_weapons_total', 'weapon', [
+            'weapon_wgt',
+            'weapon_iscarried'
+        ]);
+    }
+);
 
-// horse armor load totals  
-on('change:repeating_harmoritems remove:repeating_harmoritems', function() {
-	repeatingSum('hload_armor_total', 'harmoritems', 'harmor_wgt');
+on(
+    'change:repeating_harmoritems:harmor_wgt ' +
+    'remove:repeating_harmoritems',
+    function() {
+        repeatingSum('hload_armor_total', 'harmoritems', 'harmor_wgt');
+    }
+);
 
-}); 
+on(
+    'change:repeating_inventoryitems:inventory_wgt ' +
+    'change:repeating_inventoryitems:inventory_iscarried ' +
+    'remove:repeating_inventoryitems',
+    function() {
+        repeatingSum('load_inventory_total', 'inventoryitems', [
+            'inventory_wgt',
+            'inventory_iscarried'
+        ]);
+    }
+);
 
-// item load totals  
-on('change:repeating_inventoryitems remove:repeating_inventoryitems', function() {
-	repeatingSum('load_inventory_total', 'inventoryitems', ['inventory_wgt','inventory_iscarried']);
-
-}); 
-
-// horse item load totals  
-on('change:repeating_hinventoryitems remove:repeating_hinventoryitems', function() {
-	repeatingSum('hload_inventory_total', 'hinventoryitems', 'hinventory_wgt');
-
-}); 
+on(
+    'change:repeating_hinventoryitems:hinventory_wgt ' +
+    'remove:repeating_hinventoryitems',
+    function() {
+        repeatingSum('hload_inventory_total', 'hinventoryitems', 'hinventory_wgt');
+    }
+);
 
 // endurance  
 on('change:str change:sta change:wil', 
@@ -2225,6 +2244,7 @@ function() {
 
 // horse endurance  
 
+// houserule for using condition for carrying capacity does not apply to horses
 on('change:hstr change:hsta change:hwil', 
 function() {
     getAttrs(['hstr', 'hsta', 'hwil'], function(values) {
@@ -2297,7 +2317,7 @@ function() {
         total += parseFloat(values['hload_armor_total'])||0.0;
         total += parseFloat(values['hload_inventory_total'])||0.0;
 		var horsestrength = parseInt(values['hstr'])||0;
-		hllimit = Math.round(horsestrength*8);
+		const hllimit = Math.round(horsestrength*8);
         var hadjustedloadtemp = Math.round(total-hllimit);
 		var hadjustedload = Math.max(0, hadjustedloadtemp);
 		var hcomend = parseInt(values['hcombat_endurance'])||0;			
@@ -2486,8 +2506,8 @@ on('change:horse_speed', function() {
 
 // WEAPON CALCULATIONS -->
 
-// Weapon AML and DML calculations -->
-on('change:repeating_weapon', function() {
+// Weapon AML and DML calculations. optimised 23/12/2026 to only trigger on relevant attribute changes -->
+on('change:repeating_weapon:weapon_ml change:repeating_weapon:weapon_atk change:repeating_weapon:weapon_def', function() {
     getAttrs(['repeating_weapon_weapon_ml', 'repeating_weapon_weapon_atk', 'repeating_weapon_weapon_def'], function(values) {
 		var wml = parseInt(values.repeating_weapon_weapon_ml);
 		var watk = parseInt(values.repeating_weapon_weapon_atk);
@@ -2503,7 +2523,7 @@ on('change:repeating_weapon', function() {
 });
 
 // Missile Weapon AML and DML calculations -->
-on('change:repeating_missileweapon', function() {
+on('change:repeating_missileweapon:missileweapon_ml change:repeating_missileweapon:missileweapon_p', function() {
     getAttrs(['repeating_missileweapon_missileweapon_ml', 'repeating_missileweapon_missileweapon_p'], function(values) {
 		var mml = parseInt(values.repeating_missileweapon_missileweapon_ml);
 		var mdmg = parseInt(values.repeating_missileweapon_missileweapon_p);
