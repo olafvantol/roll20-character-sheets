@@ -776,6 +776,7 @@
     		
     	</div>
         <div class='character-grid-section section-title-half sectionoptions'><h2>Magic & Religion</h2></div>  
+		
 		<span>Show: </span>
 		<span>Spells</span>
 		<input type="checkbox" name="attr_show_spells" class="toggle-show-spells" checked/>
@@ -784,13 +785,15 @@
 		<span>Psionic</span>
 		<input type="checkbox" name="attr_show_psionic" class="toggle-show-psionic" checked/>
 		<input class="showsinglepiety" name="attr_hrconsolidatedpiety" type="hidden" value="1"/>
+		
 		<div class='character-grid-section magic magic-grid mr-spells colored-grid'>
 		    <div class="skill-section-title">SPELLS</div>
-			<div class="skill-header ">Name</div>
-			<div class="skill-header">Convocation</div>
+			<div class="skill-header spell-label">Name</div>
+			<div class="skill-header convo-label">Convocation</div>
 			<div class="skill-header">&nbsp;</div>
 			<div class="skill-header skill-value">Lvl</div>
 			<div class="skill-header skill-value harntooltip" data-tooltiptext="Casting Time (seconds)">CT</div>
+			<div class="skill-header">&nbsp;</div>
 			<div class="skill-header skill-value harntooltip" data-tooltiptext="Duration (seconds)">Dur</div>
 			<div class="skill-header skill-value harntooltip" data-tooltiptext="Range (meters, self or touch)">Range</div>
 			<div class="skill-header skill-value harntooltip" data-tooltiptext="Skill Base of spell when using individual spell skills">SB</div>
@@ -798,11 +801,12 @@
 			<div class="skill-header skill-value">ML</div>
 			<div class="skill-header">&nbsp;</div>
 			<fieldset class="repeating_spells">
-				<input type="text" name="attr_spell_name" class="magic-label">
-				<input type="text" name="attr_spell_convocation" class="magic-label">
+				<input type="text" name="attr_spell_name" class="magic-label spell-label">
+				<input type="text" name="attr_spell_convocation" class="magic-label convo-label">
 				<div>&nbsp;</div>
 				<input type="number" name="attr_spell_level" class="skill-value" value="0">
 				<input type="number" name="attr_spell_ct" class="skill-value" value="0">
+				<div>&nbsp;</div>
 				<input type="number" name="attr_spell_duration" class="skill-value" value="0">
 				<input type="text" name="attr_spell_range" class="skill-value" value="0">
 				<input type="number" name="attr_spell_sb" class="skill-value" value="0">

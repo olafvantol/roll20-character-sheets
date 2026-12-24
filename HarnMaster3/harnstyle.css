@@ -278,6 +278,13 @@ body.sheet-darkmode .sectionwrapper input {
   grid-column: 1 / span 5;
 }
 
+.section-magic-options {
+  grid-column: 6 / span 7;
+  grid-template-columns: repeat(7, 1fr);
+  display: grid;
+  padding-top: 3em;
+}
+
 .skills {
   grid-column: span 4;
 }
@@ -322,7 +329,7 @@ body.sheet-darkmode .sectionwrapper input {
 }
 
 .magic .magic-note {
-  grid-column: span 9;
+  grid-column: span 12;
 }
 
 input[type="hidden"].showsinglepiety[value="1"] ~ .magic {
@@ -539,13 +546,9 @@ input[type="hidden"].showhorse[value="0"] ~ .inven-personal {
 .magic-grid,
 .magic-grid .repcontainer > .repitem {
    display: grid;
-   grid-template-columns: 1.5fr 110px 0.5fr repeat(3, 3em) 4em repeat(3, 3em) 2.2em ;
+   grid-template-columns: repeat(4, 1fr) 5px repeat(2, 2fr) 5px repeat(6, 3em);
    align-items: center;	
    align-content: baseline;	
-}
-
-.magic-grid input.magic-note {
-	grid-column: span 9;
 }
 
 input[type="hidden"].showsinglepiety[value="0"] ~ .piety-grid,
@@ -1016,6 +1019,14 @@ label.sumrow {
   margin-top: 0.6em;
 }
 
+.magic .spell-label {
+  grid-column: span 2;
+}
+
+.magic .convo-label {
+  grid-column: span 2;
+}
+
 .magic .magic-note {
   background-color: var(--background-input);
   color: var(--textcolor-dark);
@@ -1471,6 +1482,8 @@ button.dismissnotification {
   padding: 5px;
   text-align: center;
   font-weight: bold;
+  color: var(--main-text-color);
+  font-style: italic;
 }
 
 /* MOBILE browser (not roll20 app) styling */
@@ -1479,6 +1492,10 @@ button.dismissnotification {
 	body {
 		font-size: 36px; /* enlarge font on high-dpi mobile devices */
 	}	
+
+  .magic .magic-note {
+  line-height: 1.5em;
+}
 }
 
 @media only screen and (orientation:portrait) and (min-resolution: 192dpi),
@@ -1523,6 +1540,11 @@ ul.nav.nav-tabs > li > a {
 	margin-top: 0px;
 }
 
+/* increase checkbox size for legibility on mobile */
+.charsheet input[type=checkbox] {
+  transform: scale(3);
+}
+
 /* make tab headers more compact for small screen */
 h2.tab-header {
     margin-top: 0px;
@@ -1554,9 +1576,18 @@ h1.tab-header {
     display: flex;
 }
 
+.section-magic-options {
+  grid-column: 1 / span 12;
+  display: flex;
+}
+
 .ui-dialog .charsheet label, .ui-dialog .charsheet input, .ui-dialog .charsheet select {
 	height: auto;
     padding: 0.2em 3px;
+}
+
+.magic .magic-note {
+  line-height: 1.5em;
 }
 
 /* layout all content in one column */
@@ -1635,6 +1666,23 @@ h1.tab-header {
 
 .magic {
   grid-column: 1 / span 12;
+}
+
+.magic .magic-note {
+  grid-column: 1 / -1;
+}
+
+.charsheet .magic-grid label {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.magic .spell-label {
+  grid-column: span 5;
+}
+
+.magic .convo-label {
+  grid-column: span 5;
 }
 
 .piety {
@@ -1754,7 +1802,7 @@ h1.tab-header {
 .missileweapons-grid,
 .missileweapons-grid .repcontainer > .repitem {
    display: grid;
-   grid-template-columns: 1fr repeat(12, 2.1em);
+   grid-template-columns: 5em 5em 1em 2em 2em 3em 3em 3em;
    align-items: center;	
    align-content: baseline;	
    font-size: 1em;
@@ -1791,7 +1839,7 @@ h1.tab-header {
 }
 
 .magic-grid, .magic-grid .repcontainer > .repitem {
-    grid-template-columns: 1fr 1fr 5px repeat(3, 1.8em) 3em repeat(3, 2em) 2em;
+    grid-template-columns: 1fr 1fr 5px 1fr 1fr repeat(6, 2em);
 	margin-bottom: 1em;
 }
 
