@@ -530,6 +530,9 @@ input[type="hidden"].showhorse[value="0"] ~ .inven-personal {
 .weapon-label {
     grid-column: span 4;
 }
+.missileweapon-label {
+    grid-column: span 2;
+}
 
 .missileweapons-grid,
 .missileweapons-grid .repcontainer > .repitem {
