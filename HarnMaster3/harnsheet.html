@@ -812,7 +812,7 @@
 				</button>
 				
 				<label for="spell-description">Spell description</label>
-				<input id="spell-description" type="text" name="attr_spell_note" class="magic-note">
+				<textarea id="spell-description" name="attr_spell_note" class="magic-note"></textarea>
 				
 			</fieldset>
 		</div>
@@ -842,7 +842,7 @@
 				<input type="number" name="attr_ritual_eml" class="skill-value" value="0">
 				<button type="roll" value="&{template:custom} {{color=harn}} {{title=@{character_name} performs @{ritual_name}}} {{subtitle=@{ritual_religion}}} {{rolltarget=[[{[[{[[@{ritual_eml} - [[(@{universal_penalty})*5]] + ?{Target Modifier?|0}]],5}kh1]],95}kl1]]}} {{Mastery Lvl=[[@{ritual_eml}]]}} {{penalty=[[(@{universal_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} {{Modifiers=[[?{Target Modifier?|0}]]}} {{successdesc=@{ritual_note}}}" name="roll_ritualcheck"></button>
 				<label for="ritual-description">Ritual description</label>
-				<input id="ritual-description" type="text" name="attr_ritual_note" class="magic-note">
+				<textarea id="ritual-description" name="attr_ritual_note" class="magic-note"></textarea>
 			</fieldset>			
 		</div>    
         <div class='character-grid-section magic magic-grid mr-psionic colored-grid'>
@@ -871,7 +871,7 @@
 				<input type="number" name="attr_talent_eml" class="skill-value" value="0">
 				<button type="roll" value="&{template:custom} {{color=harn}} {{title=@{character_name} invokes @{talent_name}}}  {{rolltarget=[[{[[{[[@{talent_eml} - [[(@{universal_penalty})*5]] + ?{Target Modifier?|0}]],5}kh1]],95}kl1]]}} {{Mastery Lvl=[[@{talent_eml}]]}} {{penalty=[[(@{universal_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} {{Modifiers=[[?{Target Modifier?|0}]]}} {{successdesc=(@{talent_time}); @{talent_note}}}" name="roll_talentcheck"></button>
 				<label for="psionic-description">Talent description</label>
-				<input id="psionic-description" type="text" name="attr_talent_note" class="magic-note">
+				<textarea id="psionic-description" name="attr_talent_note" class="magic-note"></textarea>
 			</fieldset>			
 		</div>   
         <input class="showsinglepiety" name="attr_hrconsolidatedpiety" type="hidden" value="1"/>
@@ -1599,7 +1599,7 @@
 	</div>
 	<div class="changelog">
 		<h2>Changelog</h2>
-		<h3>20261224 - Version 3.1.1</h3>
+		<h3>20261226 - Version 3.1.1</h3>
 		<details>
 			<summary class="changelog-summary">
 				<p class="changelog-summary">Performance optimizations in sheetworkers</p>
@@ -1608,6 +1608,7 @@
 				<li>Further sheetworker adjustment that should increase performance of sheet updates</li>
 				<li>Adjustments to migration sheetworkers to catch some edge cases. Probably not relevant anymore since last changes to data model were 2 years ago, but nice to have the code in order.</li>
 				<li>Further styling adjustments for roll templates to make roll results more legible in light mode</li>
+				<li>Changed spell description field to use a textarea for better text input</li>
 			</ul>
 		</details>	
 		<h3>20261222 - Version 3.1.0</h3>

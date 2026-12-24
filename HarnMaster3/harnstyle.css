@@ -321,6 +321,10 @@ body.sheet-darkmode .sectionwrapper input {
   grid-column: 1 / span 9;
 }
 
+.magic .magic-note {
+  grid-column: span 9;
+}
+
 input[type="hidden"].showsinglepiety[value="1"] ~ .magic {
   grid-column: 1 / span 12;
 }
@@ -541,7 +545,7 @@ input[type="hidden"].showhorse[value="0"] ~ .inven-personal {
 }
 
 .magic-grid input.magic-note {
-	grid-column: span 10;
+	grid-column: span 9;
 }
 
 input[type="hidden"].showsinglepiety[value="0"] ~ .piety-grid,
@@ -1008,12 +1012,25 @@ label.sumrow {
     font-weight: normal;
     text-align: end;
 	padding-right: 1em;
+  align-self: baseline;
+  margin-top: 0.6em;
 }
+
+.magic .magic-note {
+  background-color: var(--background-input);
+  color: var(--textcolor-dark);
+  margin-top: 0.5em;
+  height: fit-content;
+  max-height: 5em;
+  resize: none;
+}
+
 
 /* disable spinners in Firefox too */
 
 .charactersheet input[type=number] {
 	-moz-appearance: textfield;
+  appearance: textfield;
 }
 
 /* SHOW and HIDE sections */
