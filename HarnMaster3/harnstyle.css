@@ -1853,6 +1853,11 @@ h1.tab-header {
     height: 1.75em;
 }
 
+.unmounted-display img, .mounted-display img {
+    transform: scale(4);
+    margin-top: -6em;
+}
+
 /* additional spacing for touch */
 
 .skills-grid, .weapons-grid, .missileweapons-grid, .magic-grid, .moneygrid {
