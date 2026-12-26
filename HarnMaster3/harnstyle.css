@@ -117,6 +117,11 @@ body.sheet-darkmode .sectionwrapper input {
 
 /* end color schemes */
 
+/* set all elements to border-box for box-styling, so that width and height include padding and border */
+* {
+  box-sizing: border-box;
+}
+
 .charsheet {
 	margin-left: 13px;
 }
@@ -963,9 +968,9 @@ input.piety-label[readonly] {
 
 .characterviewer .charsheet .personal-grid label,
 .characterviewer .charsheet .family-grid label,
-.characterviewer .charsheet .physical-grid label,
-.characterviewer .charsheet .horseattribs-grid label {
-	height:2.7em;
+.characterviewer .charsheet .physical-grid label
+{
+	height: 2.9em;
 	font-size: 0.8em;
 }
 
@@ -978,14 +983,14 @@ input.piety-label[readonly] {
 .ui-dialog .charsheet .attribs-grid input,
 .ui-dialog .charsheet .horseattribs-grid input{
 	width: 2.5em;
-	font-size: 1.1em;
+	font-size: 1em;
 }
 
 .attribs-grid label,
 .charsheet .attribs-grid input,
 .horseattribs-grid label,
 .charsheet .horseattribs-grid input {
-	height:33px;
+	height:2.9em;
 	box-sizing: content-box;
 	padding-top:0px;
 	padding-bottom: 0px;
@@ -1851,7 +1856,7 @@ h1.tab-header {
 .characterviewer .charsheet .personal-grid label,
 .characterviewer .charsheet .family-grid label,
 .characterviewer .charsheet .physical-grid label,
-.characterviewer .charsheet .horseattribs-grid label,
+.characterviewer, 
 .personal-input {
     height: 1.75em;
 }
