@@ -215,11 +215,13 @@ input.section-toggle:not(:checked) ~ div.character-grid-section {
 }
 
 input.section-toggle:checked ~ div.character-grid-section {
-  display: none !important;  /* we need to force also hiding Piety, otherwise visibility of Piety block gets overwritten by the "consolidated Piety"setting */
+  display: none;  /* we need to force also hiding Piety, otherwise visibility of Piety block gets overwritten by the "consolidated Piety"setting */
 }
 
 .lbl-toggle {
   display: block;
+  font-size: 2em;
+	line-height: 3em;
 }
 
 /* GRID */
@@ -1574,11 +1576,22 @@ ul.nav.nav-tabs > li > a {
 	margin-top: 0px;
 }
 
+/* reduce header font size on mobile */
+.charsheet h2 {
+	font-size: 1.5em;
+	line-height: 2em;
+}
+
 /* reverse behavior of collapsible sections: collapse by default on mobile */
 
-input.section-toggle:not(:checked) ~ div.character-grid-section {
+input.section-toggle:not(:checked) ~ div.character-grid-section, input.section-toggle:not(:checked) ~ #pietygrid {
   display: none;
 }
+
+input.section-toggle:checked ~ div.character-grid-section {
+  display: grid;
+}
+
 
 /* increase checkbox size for legibility on mobile */
 .charsheet input[type=checkbox] {
