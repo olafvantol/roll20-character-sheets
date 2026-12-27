@@ -204,6 +204,24 @@ body.sheet-darkmode .sectionwrapper input {
 	display: block;
 }
 
+/* styling for collapsible sections */
+
+input[type="checkbox"].section-toggle {
+  display: none;
+}
+
+input.section-toggle:not(:checked) ~ div.character-grid-section {
+  display: grid;
+}
+
+input.section-toggle:checked ~ div.character-grid-section {
+  display: none !important;  /* we need to force also hiding Piety, otherwise visibility of Piety block gets overwritten by the "consolidated Piety"setting */
+}
+
+.lbl-toggle {
+  display: block;
+}
+
 /* GRID */
 
 .character-grid {
@@ -238,6 +256,14 @@ body.sheet-darkmode .sectionwrapper input {
    grid-row-gap: 2px;
 }
 
+.character-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 99%;
+  grid-column: 1 / -1;
+  grid-row-gap: 1em;
+}
+
 .personal {
   grid-column-start: 1;
   grid-column-end: 5;
@@ -246,19 +272,19 @@ body.sheet-darkmode .sectionwrapper input {
 .attribs {
   grid-column-start: 5;
   grid-column-end: 9;
-  grid-row: 1 / span 2;  
+  grid-row: 2 / span 2;  
 }
 
 .family {
   grid-column-start: 9;
   grid-column-end: 13;
-  grid-row: 1 / span 2;
+  grid-row: 2 / span 2;
 }
 
 .physical {
   grid-column-start: 1;
   grid-column-end: 5;
-  grid-row: 2;
+  grid-row: 3;
 }
 	
 .section-title {
@@ -296,37 +322,37 @@ body.sheet-darkmode .sectionwrapper input {
 
 .combat {
   grid-column: 1 / span 3;
-  grid-row: 7;
+  grid-row: 2;
 }
 
 .load {
   grid-column: 4 / span 2;	
-  grid-row: 7;
+  grid-row: 2;
 }
 
 .penalties {
 	grid-column: 6 / span 2;
-	grid-row: 7;
+	grid-row: 2;
 }
 
 .injuries {
 	grid-column: 1 / span 7;
-	grid-row: 8;
+	grid-row: 3;
 }
 
 .armorprotection {
 	grid-column: 8 / span 5;
-	grid-row: 7 / span 2;
+	grid-row: 2 / span 2;
 }
 
 .carriedweapons {
   grid-column: 1 / span 12;
-  grid-row: 9;  
+  grid-row: 4;  
 }
 
 .carriedmissileweapons {
   grid-column: 1 / span 12;
-  grid-row: 10;
+  grid-row: 5;
 }
 
 .magic {
@@ -343,7 +369,7 @@ input[type="hidden"].showsinglepiety[value="1"] ~ .magic {
 
 .piety {
   grid-column: 10 / span 3;	
-  grid-row: 12 / span 3;
+  grid-row: 2 / span 3;
 }
 
 .basichorseinfo {
@@ -1546,6 +1572,12 @@ ul.nav.nav-tabs > li > a {
 
 .character, .inventory, .settings {
 	margin-top: 0px;
+}
+
+/* reverse behavior of collapsible sections: collapse by default on mobile */
+
+input.section-toggle:not(:checked) ~ div.character-grid-section {
+  display: none;
 }
 
 /* increase checkbox size for legibility on mobile */

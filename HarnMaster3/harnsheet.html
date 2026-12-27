@@ -28,16 +28,18 @@
 	<h2 class='tab-header'>HârnMaster</h2>
     <h1 class='tab-header'>Character Profile</h1>
     <div class='character-grid'> <!-- CHARACTER grid container-->
-
-		<div class='character-grid-section personal personal-grid colored-grid'>
-    		<div class="skill-section-title">PERSONAL</div>
-            <label for=charname>Name</label><input type="text" id=charname name="attr_character_name" class="personal-input">
-            <label for=race>Race</label><input type="text" id=race name="attr_species" class="personal-input">
-            <label for=gender>Gender</label><input type="text" id=gender name="attr_gender" class="personal-input">
-            <label for=birthdate>Birthdate</label><input type="text" id=birthdate name="attr_birthdate" class="personal-input">
-            <label for=sunsign>Sunsign</label>
-    	    <input type="text" id=sunsign name="attr_sunsign" class="personal-input" list="sunsigns">
-			<datalist id="sunsigns">
+		<div class='character-sub-grid'>
+			<input id="collapsible1" class="section-toggle" type="checkbox">
+			<label for="collapsible1" class="lbl-toggle section-title"><h2>Character Information</h2></label>
+			<div class='character-grid-section personal personal-grid colored-grid'>
+    				<div class="skill-section-title">PERSONAL</div>
+            		<label for=charname>Name</label><input type="text" id=charname name="attr_character_name" class="personal-input">
+            		<label for=race>Race</label><input type="text" id=race name="attr_species" class="personal-input">
+            		<label for=gender>Gender</label><input type="text" id=gender name="attr_gender" class="personal-input">
+            		<label for=birthdate>Birthdate</label><input type="text" id=birthdate name="attr_birthdate" class="personal-input">
+            		<label for=sunsign>Sunsign</label>
+    	    		<input type="text" id=sunsign name="attr_sunsign" class="personal-input" list="sunsigns">
+					<datalist id="sunsigns">
                 <option value="ulandus">ulandus</option>
                 <option value="ulandus-aralius">ulandus-aralius</option>
                 <option value="aralius">aralius</option>
@@ -62,9 +64,9 @@
                 <option value="masara-lado">masara-lado</option>
                 <option value="lado">lado</option>
                 <option value="lado-ulandus">lado-ulandus</option>
-            </datalist> 
-        </div>
-        <div class='character-grid-section attribs attribs-grid colored-grid'>
+            		</datalist> 
+        	</div>
+        	<div class='character-grid-section attribs attribs-grid colored-grid'>
      		<div class="skill-section-title">ATTRIBUTES</div>
             <label for=str>STR</label>
             <input id=str type="number" name="attr_str" class="attribute-input" value="0">
@@ -114,8 +116,8 @@
             <input id=wil type="number" name="attr_wil" class="attribute-input" value="0">
 			<button type="roll" value="&{template:custom} {{color=harn}} {{title=@{character_name} tests Willpower}} {{rolltarget=[[{[[{[[@{wil} * ?{Attribute multiplier?|3|4|5|6|7} - [[(@{universal_penalty})*5]] ]],5}kh1]],95}kl1]]}} {{Target Level=[[@{wil} * ?{Attribute multiplier?}]] (@{wil} * ?{Attribute multiplier?}) }} {{penalty=[[(@{universal_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} " name="roll_WillpowerCheck">
     		</button>
-        </div>
-        <div class='character-grid-section family family-grid colored-grid'>
+        	</div>
+        	<div class='character-grid-section family family-grid colored-grid'>
     		<div class="skill-section-title">FAMILY</div>
             <label for=birthplace>Birthplace</label>
             <input id=birthplace type="text" name="attr_birthplace" class="family-input">
@@ -135,8 +137,8 @@
             <input id=mental type="text" name="attr_mental" class="family-input">
             <label for=physical>Physical</label>
             <input id=physical type="text" name="attr_physical" class="family-input">   
-        </div>
-        <div class='character-grid-section physical physical-grid colored-grid'>
+        	</div>
+        	<div class='character-grid-section physical physical-grid colored-grid'>
           <label for=age>Age</label><input type="number" id=age name="attr_age" class="physical-input">
 		  <label for=skin>Skin</label><input type="text" id=skin name="attr_complexion" class="physical-input">
     	  <label for=height>Height</label><input type="text" id=height name="attr_height" class="physical-input skill-value">
@@ -146,9 +148,13 @@
     	  <label for=morality>Morality</label><input type="number" id=morality name="attr_moral" class="physical-input">
     	  <label for=eyes>Eyes</label><input type="text" id=eyes name="attr_eye_color" class="physical-input">
 		  <input class="showsinglepiety"  name="attr_hrconsolidatedpiety"   type="hidden" value="1"/><label for=piety>Piety</label><input type="number" id=piety name="attr_piety" class="physical-input">
-        </div>
-		<div class='character-grid-section section-title'><h2>Skills</h2></div>
-        <div class='character-grid-section skills skills-grid colored-grid'>
+        	</div>
+		</div>
+
+		<div class='character-sub-grid'>
+			<input id="collapsible2" class="section-toggle" type="checkbox">
+			<label for="collapsible2" class="lbl-toggle section-title"><h2>Skills</h2></label>
+	        <div class='character-grid-section skills skills-grid colored-grid'>
     		<div class="skill-section-title">COMBAT SKILLS</div>
             <div class="skill-header skill-label">Skill</div>
             <div class="skill-header">&nbsp;</div>
@@ -191,8 +197,8 @@
     			</button>
     		</fieldset>
     
-        </div>   
-        <div class='character-grid-section skills skills-grid colored-grid'>
+    	    </div>   
+        	<div class='character-grid-section skills skills-grid colored-grid'>
     		<div class="skill-section-title">PHYSICAL SKILLS</div>
             <div class="skill-header skill-label">Skill</div>
             <div class="skill-header">&nbsp;</div>
@@ -269,8 +275,8 @@
     			<button type="roll" value="&{template:custom} {{color=harn}} {{title=@{character_name} tests @{physicalskill_name}}} {{rolltarget=[[{[[{[[@{physicalskill_ml} - [[(@{physical_penalty})*5]] + ?{Target Modifier?|0}]],5}kh1]],95}kl1]]}} {{Mastery Lvl=[[@{physicalskill_ml}]]}} {{penalty=[[(@{physical_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} {{Modifier=[[?{Target Modifier?|0}]]}}"	name="roll_PhysicalSkillCheck">
     			</button>
     		</fieldset>
-        </div>
-        <div class='character-grid-section skills skills-grid colored-grid'>
+        	</div>
+        	<div class='character-grid-section skills skills-grid colored-grid'>
     		<div class="skill-section-title">COMMUNICATION SKILLS</div>
             <div class="skill-header skill-label">Skill</div>
             <div class="skill-header">&nbsp;</div>
@@ -327,8 +333,8 @@
     			<button type="roll" value="&{template:custom} {{color=harn}} {{title=@{character_name} tests @{communicationskill_name}}} {{rolltarget=[[{[[{[[@{communicationskill_ml} - [[(@{universal_penalty})*5]] + ?{Target Modifier?|0}]],5}kh1]],95}kl1]]}} {{Mastery Lvl=[[@{communicationskill_ml}]]}} {{penalty=[[(@{universal_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} {{Modifier=[[?{Target Modifier?|0}]]}}" name="roll_CommunicationSkillCheck">
     			</button>
     		</fieldset>		
-        </div>    
-        <div class='character-grid-section skills skills-grid colored-grid'>
+        	</div>    
+        	<div class='character-grid-section skills skills-grid colored-grid'>
     		<div class="skill-section-title">CRAFT/LORE SKILLS</div>
             <div class="skill-header skill-label">Skill</div>
             <div class="skill-header">&nbsp;</div>
@@ -345,8 +351,8 @@
     			</button>
     		</fieldset>
     
-        </div>   
-        <div class='character-grid-section skills skills-grid colored-grid'>
+        	</div>   
+        	<div class='character-grid-section skills skills-grid colored-grid'>
     		<div class="skill-section-title">RITUAL SKILLS</div>
             <div class="skill-header skill-label">Skill</div>
             <div class="skill-header">&nbsp;</div>
@@ -362,8 +368,8 @@
     			<button type="roll" value="&{template:custom} {{color=harn}} {{title=@{character_name} tests @{ritualskill_name}}} {{rolltarget=[[{[[{[[@{ritualskill_ml} - [[(@{universal_penalty})*5]] + ?{Target Modifier?|0}]],5}kh1]],95}kl1]]}} {{Mastery Lvl=[[@{ritualskill_ml}]]}} {{penalty=[[(@{universal_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} {{Modifier=[[?{Target Modifier?|0}]]}}"	name="roll_RitualSkillCheck">
     			</button>
     		</fieldset>
-    	</div>
-        <div class='character-grid-section skills skills-grid colored-grid'>
+    		</div>
+        	<div class='character-grid-section skills skills-grid colored-grid'>
     		<div class="skill-section-title">SHEK PVAR</div>
             <div class="skill-header skill-label">Skill</div>
             <div class="skill-header">&nbsp;</div>
@@ -379,10 +385,13 @@
     			<button type="roll" value="&{template:custom} {{color=harn}} {{title=@{character_name} tests @{magicskill_name}}} {{rolltarget=[[{[[{[[@{magicskill_ml} - [[(@{universal_penalty})*5]] + ?{Target Modifier?|0}]],5}kh1]],95}kl1]]}} {{Mastery Lvl=[[@{magicskill_ml}]]}} {{penalty=[[(@{universal_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} {{Modifier=[[?{Target Modifier?|0}]]}}" name="roll_MagicSkillCheck">
     			</button>
     		</fieldset>		
-    	</div>
-		</details>
-        <div class='character-grid-section section-title'><h2>Combat Profile</h2></div>
-        <div class='character-grid-section combat combat-grid colored-grid'>
+    		</div>
+		</div>
+
+		<div class='character-sub-grid'>
+			<input id="collapsible3" class="section-toggle" type="checkbox">
+			<label for="collapsible3" class="lbl-toggle section-title"><h2>Combat Profile</h2></label>
+            <div class='character-grid-section combat combat-grid colored-grid'>
 			<div class="skill-section-title">COMBAT STATS</div>
     		<label for=combatinit>Combat Init</label>
     		  <input id=combatinit type="number" name="attr_combat_initiative" class="skill-value" value="0" readonly>
@@ -414,8 +423,8 @@
     		<label for=combatdodge>Dodge</label>
     		  <input id=combatdodge type="number" name="attr_dodge_ml" class="skill-value" readonly>
     		<button type="roll"	value="&{template:custom} {{color=harn}} {{title=@{character_name} tests dodge}} {{rolltarget=[[{[[{[[@{dodge_ml} - [[(@{physical_penalty})*5]] + ?{Target Modifier?|0}]],5}kh1]],95}kl1]]}} {{Mastery Lvl=[[@{dodge_ml}]]}} {{penalty=[[(@{physical_penalty})*5]]}} {{rollresult=[[1d100cs5cs10cs15cs20cs25cs30cs35cs40cs45cs50cs55cs60cs65cs70cs75cs80cs85cs90cs95cs100]]}} {{Modifier=[[?{Target Modifier?|0}]]}}"	name="roll_CombatDodgeCheck"></button>	
-		</div>
-        <div class='character-grid-section load load-grid colored-grid'>
+			</div>
+        	<div class='character-grid-section load load-grid colored-grid'>
     	    <div class="skill-section-title">LOAD CARRIED</div>
     		<label for=weaponload>Weapons</label>
     		  <input id=weaponload type="number" name="attr_load_weapons_total" value="0" class="skill-value" readonly>
@@ -432,8 +441,8 @@
 				<div class="mounted-display full-width"> <img class="full-width" src="https://github.com/olafvantol/roll20-character-sheets/blob/77eb88aea6fe38651e24c68cfae1b6f3ab5f4c60/HarnMaster3_v2/mounted-icon-v2.png?raw=true" /> </div>
 				<div class="unmounted-display full-width"> <img class="full-width" src="https://github.com/olafvantol/roll20-character-sheets/blob/77eb88aea6fe38651e24c68cfae1b6f3ab5f4c60/HarnMaster3_v2/on-foot-icon-v2.png?raw=true" />  </div>
 				
-    	</div>    
-        <div class='character-grid-section penalties penalties-grid colored-grid'>
+    		</div>    
+        	<div class='character-grid-section penalties penalties-grid colored-grid'>
     	    <div class="skill-section-title">PENALTIES</div>
     			<label for=injurylvl>Injury Lvls</label>
     			  <input id=injurylvl type="number" name="attr_injury_total" value="0" class="skill-value" readonly>
@@ -445,8 +454,8 @@
     			  <input id=encumbrance type="number" name="attr_encumbrance" value="0" class="skill-value" readonly>
     			<label for=physicalpenalty class="sumrow">Physical</label>
     			  <input id=physicalpenalty type="number" name="attr_physical_penalty" value="0" class="skill-value sumrow" readonly>
-    	</div>   
-        <div class='character-grid-section injuries injuries-grid colored-grid'>
+    		</div>   
+        	<div class='character-grid-section injuries injuries-grid colored-grid'>
     	    <div class="skill-section-title">INJURIES</div>
     			<div class="skill-header skill-label">Location/Type</div>
     			<div class="skill-header skill-value">SV</div>
@@ -487,8 +496,8 @@
 				</button>
 				<div>&nbsp;</div>
 				</div>	
-    	</div>
-        <div class='character-grid-section armorprotection armorprotection-grid bordered-grid'>
+    		</div>
+        	<div class='character-grid-section armorprotection armorprotection-grid bordered-grid'>
     	    <div class="skill-section-title">ARMOR PROTECTION</div>
     		<div class="skill-label skill-header">Location</div>
     		<div class="skill-label skill-header">Compound Layers</div>
@@ -618,8 +627,8 @@
             </div>
     
     
-    	</div>
-        <div class='character-grid-section carriedweapons weapons-grid colored-grid'>
+    		</div>
+        	<div class='character-grid-section carriedweapons weapons-grid colored-grid'>
     	    <div class="skill-section-title">CARRIED MELEE WEAPONS</div>
     		<div class="skill-header weapon-label">Weapon</div>
     		<div class="skill-header skill-value harntooltip" data-tooltiptext="Equipped?">E</div>
@@ -715,8 +724,8 @@
     				<input type="text" name="attr_weapon_note" class="skill-label weapon-note" readonly>
     			</div>
     		</fieldset>		
-    	</div>
-        <div class='character-grid-section carriedmissileweapons missileweapons-grid colored-grid'>
+    		</div>
+        	<div class='character-grid-section carriedmissileweapons missileweapons-grid colored-grid'>
         	<div class="skill-section-title">CARRIED MISSILE WEAPONS</div>
     		<div class="skill-header weapon-label">Missile Weapon</div>
     		<div class="skill-header skill-value harntooltip" data-tooltiptext="Equipped?">E</div>
@@ -776,19 +785,22 @@
     			</div>
     		</fieldset>		
     		
-    	</div>
-        <div class='character-grid-section section-title-half sectionoptions'><h2>Magic & Religion</h2></div>  
+    		</div>
+		</div>
+
+		<div class='character-sub-grid'>
+			<input id="collapsible4" class="section-toggle" type="checkbox">
+			<label for="collapsible4" class="lbl-toggle section-title-half sectionoptions"><h2>Magic & Religion</h2></label>
+			<span>Show: </span>
+			<span>Spells</span>
+			<input type="checkbox" name="attr_show_spells" class="toggle-show-spells" checked/>
+			<span>Rituals</span>
+			<input type="checkbox" name="attr_show_rituals" class="toggle-show-rituals" checked/>			
+			<span>Psionic</span>
+			<input type="checkbox" name="attr_show_psionic" class="toggle-show-psionic" checked/>
+			<input class="showsinglepiety" name="attr_hrconsolidatedpiety" type="hidden" value="1"/>
 		
-		<span>Show: </span>
-		<span>Spells</span>
-		<input type="checkbox" name="attr_show_spells" class="toggle-show-spells" checked/>
-		<span>Rituals</span>
-		<input type="checkbox" name="attr_show_rituals" class="toggle-show-rituals" checked/>			
-		<span>Psionic</span>
-		<input type="checkbox" name="attr_show_psionic" class="toggle-show-psionic" checked/>
-		<input class="showsinglepiety" name="attr_hrconsolidatedpiety" type="hidden" value="1"/>
-		
-		<div class='character-grid-section magic magic-grid mr-spells colored-grid'>
+			<div class='character-grid-section magic magic-grid mr-spells colored-grid'>
 		    <div class="skill-section-title">SPELLS</div>
 			<div class="skill-header spell-label">Name</div>
 			<div class="skill-header convo-label">Convocation</div>
@@ -821,8 +833,8 @@
 				<textarea id="spell-description" name="attr_spell_note" class="magic-note"></textarea>
 				
 			</fieldset>
-		</div>
-        <div class='character-grid-section magic magic-grid mr-rituals colored-grid'>
+			</div>
+ 	    	<div class='character-grid-section magic magic-grid mr-rituals colored-grid'>
 		    <div class="skill-section-title">RITUALS</div>
 			<div class="skill-header">Name</div>
 			<div class="skill-header">Deity</div>
@@ -850,8 +862,8 @@
 				<label for="ritual-description">Ritual description</label>
 				<textarea id="ritual-description" name="attr_ritual_note" class="magic-note"></textarea>
 			</fieldset>			
-		</div>    
-        <div class='character-grid-section magic magic-grid mr-psionic colored-grid'>
+			</div>    
+	        <div class='character-grid-section magic magic-grid mr-psionic colored-grid'>
 			<div class="skill-section-title">PSIONIC POWERS</div>
 			<div class="skill-header">Talent</div>
 			<div class="skill-header">&nbsp;</div>
@@ -879,9 +891,9 @@
 				<label for="psionic-description">Talent description</label>
 				<textarea id="psionic-description" name="attr_talent_note" class="magic-note"></textarea>
 			</fieldset>			
-		</div>   
-        <input class="showsinglepiety" name="attr_hrconsolidatedpiety" type="hidden" value="1"/>
-		<div class='character-grid-section piety piety-grid colored-grid'>
+			</div>   
+	        <input class="showsinglepiety" name="attr_hrconsolidatedpiety" type="hidden" value="1"/>
+			<div class='character-grid-section piety piety-grid colored-grid'>
 		    <div class="skill-section-title">PIETY</div>
 			<div class="skill-header">God</div>
 			<div class="skill-value skill-header">Pts</div>
@@ -889,8 +901,10 @@
 				<input type="text" name="attr_piety_name" class="piety-label">
 				<input type="number" name="attr_piety_points" class="skill-value" value="0">
 			</fieldset>
-		</div>   
-    </div>    
+			</div>   
+    	</div>
+	</div>
+
 	<input class="showhorse"  name="attr_hrhorseonsheet"   type="hidden" value="1"/>
 	<div class='character-grid horse-grid'> <!-- HORSE section (optional) --> 
 		<div class='character-grid-section horse-section section-title'><h2>Horse</h2></div> 
